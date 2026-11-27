@@ -9,6 +9,7 @@ import { mongoDb } from '#/plugins/mongodb.js'
 import { failAction } from '#/common/helpers/fail-action.js'
 import { pulse } from '#/plugins/pulse.js'
 import { requestTracing } from '#/plugins/request-tracing.js'
+import { swagger } from '#/plugins/swagger.js'
 import { metrics } from '@defra/cdp-metrics'
 
 export async function createServer() {
@@ -57,6 +58,8 @@ export async function createServer() {
     },
     router
   ])
-
+  if (config.get('cdpEnvironment') !== 'prod') {
+    await server.register(swagger)
+  }
   return server
 }
