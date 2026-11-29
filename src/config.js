@@ -126,7 +126,23 @@ export const config = convict({
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
     }
+  },
+  testData: {
+    isEnabled: {
+      doc: 'adds post and delete test data to load and remove during testing. not meant for production use.',
+      format: Boolean,
+      default: false,
+      env: 'TEST_DATA_ENABLED'
+    }
   }
 })
 
 config.validate({ allowed: 'strict' })
+if (
+  config.get('testData.isEnabled') &&
+  config.get('cdpEnvironment') === 'prod'
+) {
+  throw new Error(
+    'Test_Data_enabled must not be true in production environment'
+  )
+}

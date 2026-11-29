@@ -1,0 +1,418 @@
+[
+  {
+    "nationalId": "E119_160",
+    "status": "functional",
+    "mainPrtrActivityCode": "3g",
+    "mainPrtrActivityName": "Ceramic products manufacture",
+    "mainIppcActivityCode": "3.5",
+    "mainIppcActivityName": "Ceramic products manufacture",
+    "address": {
+      "streetName": "Station Lane, Birtley",
+      "cityName": "Chester-le-Street",
+      "postcode": "DH2 1AJ",
+      "countyName": "Durham",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E119",
+        "name": "Gateshead Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Ibstock Brick Limited - Birtley Factory",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-f0bc318fb8965cad8d73d578cd03c63b",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.58775, 54.8959]
+    },
+    "mainEconomicActivityName": "Manufacture of bricks, tiles and construction products, in baked clay",
+    "naceCode": "23.32",
+    "northing": null,
+    "nutsRegionId": "UKC14",
+    "nutsRegionName": "Durham CC",
+    "parentCompany": {
+      "name": "Ibstock PLC",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 237,
+    "riverBasinDistrictCode": "UK03",
+    "riverBasinDistrictName": "Northumbria"
+  },
+  {
+    "nationalId": "E11_175",
+    "status": "functional",
+    "mainPrtrActivityCode": "3g",
+    "mainPrtrActivityName": "Ceramic products manufacture",
+    "mainIppcActivityCode": "3.5",
+    "mainIppcActivityName": "Ceramic products manufacture",
+    "address": {
+      "streetName": "Crow Edge",
+      "cityName": "Sheffield",
+      "postcode": "S36 4HG",
+      "countyName": "South Yorkshire",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E11",
+        "name": "Barnsley District Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "WAVIN LIMITED",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-79bf08685d3138f9b109c3546780f056",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.72876, 53.5382]
+    },
+    "mainEconomicActivityName": "Manufacture of bricks, tiles and construction products, in baked clay",
+    "naceCode": "23.32",
+    "northing": null,
+    "nutsRegionId": "UKE31",
+    "nutsRegionName": "Barnsley, Doncaster and Rotherham",
+    "parentCompany": {
+      "name": "Wavin",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 239,
+    "riverBasinDistrictCode": "UK04",
+    "riverBasinDistrictName": "Humber"
+  },
+  {
+    "nationalId": "E11_177",
+    "status": "functional",
+    "mainPrtrActivityCode": "3g",
+    "mainPrtrActivityName": "Ceramic products manufacture",
+    "mainIppcActivityCode": "3.5",
+    "mainIppcActivityName": "Ceramic products manufacture",
+    "address": {
+      "streetName": "Clough Green, Cawthorne",
+      "cityName": "Barnsley",
+      "postcode": "S75 4AD",
+      "countyName": "South Yorkshire",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E11",
+        "name": "Barnsley District Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Naylor Drainage Limited",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-9e2f3f2d8b391d9fc1fc38a1475a29a2",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.59583, 53.56]
+    },
+    "mainEconomicActivityName": "Manufacture of other ceramic products",
+    "naceCode": "23.49",
+    "northing": null,
+    "nutsRegionId": "UKE31",
+    "nutsRegionName": "Barnsley, Doncaster and Rotherham",
+    "parentCompany": {
+      "name": "Naylor Industries Plc",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 6705,
+    "riverBasinDistrictCode": "UK04",
+    "riverBasinDistrictName": "Humber"
+  },
+  {
+    "nationalId": "E11_178",
+    "status": "functional",
+    "mainPrtrActivityCode": "3g",
+    "mainPrtrActivityName": "Ceramic products manufacture",
+    "mainIppcActivityCode": "3.5",
+    "mainIppcActivityName": "Ceramic products manufacture",
+    "address": {
+      "streetName": "GRIMETHORPE",
+      "cityName": "BARNSLEY",
+      "postcode": "S72 7BE",
+      "countyName": "South Yorkshire",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E11",
+        "name": "Barnsley District Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Michelmersh Brick UK Limited Carlton site",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-8ae4c23b80d1e7c8ff79e515fe791ebd",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.38309, 53.569]
+    },
+    "mainEconomicActivityName": "Manufacture of bricks, tiles and construction products, in baked clay",
+    "naceCode": "23.32",
+    "northing": null,
+    "nutsRegionId": "UKE31",
+    "nutsRegionName": "Barnsley, Doncaster and Rotherham",
+    "parentCompany": {
+      "name": "Michelmersh Brick UK Limited",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 238,
+    "riverBasinDistrictCode": "UK04",
+    "riverBasinDistrictName": "Humber"
+  },
+  {
+    "nationalId": "E11_179",
+    "status": "functional",
+    "mainPrtrActivityCode": "3e",
+    "mainPrtrActivityName": "Glass manufacture (including glass fibre)",
+    "mainIppcActivityCode": "3.3",
+    "mainIppcActivityName": "Glass manufacture (including glass fibre)",
+    "address": {
+      "streetName": "Burton Road",
+      "cityName": "Barnsley",
+      "postcode": "S71 2QG",
+      "countyName": "South Yorkshire",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E11",
+        "name": "Barnsley District Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Ardagh Glass Barnsley",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-d86580a57f7bf542e85202283cb84595",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.43893, 53.5704]
+    },
+    "mainEconomicActivityName": "Manufacture of hollow glass",
+    "naceCode": "23.13",
+    "northing": null,
+    "nutsRegionId": "UKE31",
+    "nutsRegionName": "Barnsley, Doncaster and Rotherham",
+    "parentCompany": {
+      "name": "Ardagh Glass Limited",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 215,
+    "riverBasinDistrictCode": "UK04",
+    "riverBasinDistrictName": "Humber"
+  },
+  {
+    "nationalId": "E119_158",
+    "status": null,
+    "mainPrtrActivityCode": "9c",
+    "mainPrtrActivityName": "Surface treatment with organic solvents",
+    "mainIppcActivityCode": "6.7",
+    "mainIppcActivityName": "Surface treatment with organic solvents",
+    "address": {
+      "streetName": "George Street Birtley",
+      "cityName": "Chester-Le-Street",
+      "postcode": "DH3 1QY",
+      "countyName": "Tyne and Wear",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E119",
+        "name": "Gateshead Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "BAE Systems Global Combat Systems Munitions Birtley",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-27badc983df1780b60c2b3fa9d3a19a0",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.58377, 54.8974]
+    },
+    "mainEconomicActivityName": "Treatment and coating of metals",
+    "naceCode": "25.61",
+    "northing": null,
+    "nutsRegionId": "UKC2",
+    "nutsRegionName": "Northumberland and Tyne and Wear",
+    "parentCompany": {
+      "name": "BAE Systems Land Systems(Munitions and Ordnance)Limited.",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 200,
+    "riverBasinDistrictCode": "UK03",
+    "riverBasinDistrictName": "Northumbria"
+  },
+  {
+    "nationalId": "E119_159",
+    "status": "functional",
+    "mainPrtrActivityCode": "2ciii",
+    "mainPrtrActivityName": "Ferrous metals processing - protective fused metal coats",
+    "mainIppcActivityCode": "2.3c",
+    "mainIppcActivityName": "Ferrous metals processing - protective fused metal coats",
+    "address": {
+      "streetName": "Mary Avenue",
+      "cityName": "Birtley",
+      "postcode": "DH3 1JF",
+      "countyName": "Tyne and Wear",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E119",
+        "name": "Gateshead Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Birtley Group",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-5a39cadd1b007093db50744797c7a04a",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.58704, 54.9042]
+    },
+    "mainEconomicActivityName": "Treatment and coating of metals",
+    "naceCode": "25.61",
+    "northing": null,
+    "nutsRegionId": "UKC14",
+    "nutsRegionName": "Durham CC",
+    "parentCompany": {
+      "name": "Hill & Smith PLC",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 199,
+    "riverBasinDistrictCode": "UK03",
+    "riverBasinDistrictName": "Northumbria"
+  },
+  {
+    "nationalId": "E119_161",
+    "status": "functional",
+    "mainPrtrActivityCode": "2d",
+    "mainPrtrActivityName": "Ferrous metal foundry",
+    "mainIppcActivityCode": "2.4",
+    "mainIppcActivityName": "Ferrous metal foundry",
+    "address": {
+      "streetName": "Coulthards Lane",
+      "cityName": "Gateshead",
+      "postcode": "NE8 3DX",
+      "countyName": "Tyne and Wear",
+      "countryName": "United Kingdom"
+    },
+    "competentAuthority": {
+      "regulatoryAuthority": {
+        "code": "E119",
+        "name": "Gateshead Council"
+      },
+      "agency": {
+        "acronym": "DEFRA",
+        "name": "DEFRA"
+      }
+    },
+    "confidentialityReasonCode": null,
+    "contactTelephone": null,
+    "dataSource": "ricardo-tsv",
+    "easting": null,
+    "euProductionHierarchy": null,
+    "facilityName": "Union Electric Steel UK Ltd",
+    "historicalNationalIds": [],
+    "inspireMapping": null,
+    "internalFacilityId": "f-ad57366865126e55649ecb23ae1d4888",
+    "location": {
+      "type": "Point",
+      "coordinates": [-1.597696, 54.963359]
+    },
+    "mainEconomicActivityName": "Manufacture of basic iron and steel and of ferro-alloys",
+    "naceCode": "24.10",
+    "northing": null,
+    "nutsRegionId": "UKC22",
+    "nutsRegionName": "Tyneside",
+    "parentCompany": {
+      "name": "Union Electric Steel",
+      "url": null,
+      "confidentialityReasonCode": null
+    },
+    "permits": [],
+    "ricardoFacilityId": 100,
+    "riverBasinDistrictCode": "UK03",
+    "riverBasinDistrictName": "Northumbria"
+  }
+]

@@ -40,6 +40,11 @@ describe('Lock Functions', () => {
       )
       expect(locker.lock).toHaveBeenCalledWith(resource)
     })
+
+    test('should return null without logging if no logger provided', async () => {
+      locker.lock.mockResolvedValue(null)
+      expect(await acquireLock(locker, 'testResource')).toBeNull()
+    })
   })
 
   describe('requireLock', () => {
