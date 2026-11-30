@@ -23,7 +23,7 @@ describe('#config', () => {
     vi.resetModules()
 
     await expect(import('#/config.js')).rejects.toThrow(
-      'Test_Data_enabled must not be true in production environment'
+      'TEST_DATA_ENABLED must not be true in prod'
     )
   })
 
