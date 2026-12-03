@@ -1,4 +1,4 @@
-import { acquireLock, requireLock } from './mongo-lock.js'
+import { acquireLock, requireLock } from '../mongo-lock.js'
 
 describe('Lock Functions', () => {
   let locker
@@ -39,6 +39,11 @@ describe('Lock Functions', () => {
         `Failed to acquire lock for ${resource}`
       )
       expect(locker.lock).toHaveBeenCalledWith(resource)
+    })
+
+    test('should return null without logging if no logger provided', async () => {
+      locker.lock.mockResolvedValue(null)
+      expect(await acquireLock(locker, 'testResource')).toBeNull()
     })
   })
 

@@ -42,5 +42,19 @@ async function createIndexes(db) {
   await db.collection('mongo-locks').createIndex({ id: 1 })
 
   // Example of how to create a mongodb index. Remove as required
-  await db.collection('example-data').createIndex({ id: 1 })
+  await db.collection('facilities').createIndexes([
+    { key: { nationalId: 1 }, unique: true },
+    { key: { internalFacilityId: 1 }, unique: true },
+    {
+      key: { 'inspireMapping.inspireId': 1 },
+      unique: true,
+      partialFilterExpression: {
+        'inspireMapping.inspireId': { $type: 'string' }
+      }
+    }
+  ])
+
+  await db
+    .collection('draft_facility_reports')
+    .createIndex({ nationalId: 1, reportingYear: 1 }, { unique: true })
 }

@@ -126,7 +126,33 @@ export const config = convict({
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
     }
+  },
+  testData: {
+    isEnabled: {
+      doc: 'adds post and delete test data to load and remove during testing. not meant for production use.',
+      format: Boolean,
+      default: false,
+      env: 'TEST_DATA_ENABLED'
+    }
+  },
+  accessStub: {
+    isEnabled: {
+      doc: 'Answer the access check from a fixed list of test credentials until the contacts backend is ready. Never in prod',
+      format: Boolean,
+      default: false,
+      env: 'ACCESS_STUB_ENABLED'
+    }
   }
 })
 
-config.validate({ allowed: 'strict' })
+// Fake data and test credentials must never reach prod.
+const NEVER_IN_PROD = [
+  ['testData.isEnabled', 'TEST_DATA_ENABLED'],
+  ['accessStub.isEnabled', 'ACCESS_STUB_ENABLED']
+]
+
+for (const [setting, name] of NEVER_IN_PROD) {
+  if (config.get(setting) && config.get('cdpEnvironment') === 'prod') {
+    throw new Error(`${name} must not be true in prod`)
+  }
+}

@@ -43,5 +43,26 @@ describe('#mongoDb', () => {
 
       expect(closeSpy).toHaveBeenCalledWith(true)
     })
+    test('Should log error if closing Mongo client fails', async () => {
+      const { createServer } = await import('#/server.js')
+      const failingServer = await createServer()
+      await failingServer.initialize()
+
+      const error = new Error('close failed')
+      const closeSpy = vi
+        .spyOn(failingServer.mongoClient, 'close')
+        .mockRejectedValueOnce(error)
+      const errorSpy = vi.spyOn(failingServer.logger, 'error')
+
+      await failingServer.stop({ timeout: 1000 })
+
+      expect(errorSpy).toHaveBeenCalledWith(
+        error,
+        'failed to close mongo client'
+      )
+
+      closeSpy.mockRestore()
+      await failingServer.mongoClient.close(true)
+    })
   })
 })
