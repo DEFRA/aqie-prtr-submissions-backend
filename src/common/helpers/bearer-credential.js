@@ -8,10 +8,7 @@ const SCHEME = 'bearer '
 export function notValidCredential() {
   return Boom.unauthorized(null, ['Bearer'])
 }
-/**
- * The credential from the Authorization header. Throws the 401 when it's
- * missing or isn't a Bearer credential.
- */
+
 export function readBearerCredential(request) {
   const header = request.headers.authorization ?? ''
   const isBearer = header.slice(0, SCHEME.length).toLowerCase() === SCHEME
