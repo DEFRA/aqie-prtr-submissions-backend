@@ -1,6 +1,6 @@
 import Boom from '@hapi/boom'
 // "Bearer <credential>": the scheme in any case, one space, the credential.
-const BEARER_HEADER = /^Bearer (\S+)$/i
+const SCHEME = 'bearer '
 /**
  * The one 401 for a missing, malformed or unknown credential, so the answer
  * never says which it was.
@@ -13,9 +13,12 @@ export function notValidCredential() {
  * missing or isn't a Bearer credential.
  */
 export function readBearerCredential(request) {
-  const credential = BEARER_HEADER.exec(request.headers.authorization ?? '')
-  if (!credential) {
+  const header = request.headers.authorization ?? ''
+  const isBearer = header.slice(0, SCHEME.length).toLowerCase() === SCHEME
+  const credential = header.slice(SCHEME.length)
+
+  if (!isBearer || credential === '' || /\s/.test(credential)) {
     throw notValidCredential()
   }
-  return credential[1]
+  return credential
 }
