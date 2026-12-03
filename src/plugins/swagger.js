@@ -19,7 +19,8 @@ export const swagger = [
           type: 'apiKey',
           name: 'Authorization',
           in: 'header',
-          description: 'Type the word "Bearer" followed by space and the credential "stub-several-facilities"'
+          description:
+            'Type the word "Bearer" followed by space and the credential "stub-several-facilities"'
         }
       },
       security: [
