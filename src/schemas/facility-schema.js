@@ -13,6 +13,11 @@ export const FACILITY_STATUSES = [
   'pending'
 ]
 
+const MAX_COORDINATE = 180
+const NEGATIVE_MAX_COORDINATE = -180
+const MIN_COORDINATE = 90
+const NEGATIVE_MIN_COORDINATE = -90
+
 export const FACILITY_DATA_SOURCES = ['ricardo-tsv', 'uk-registry', 'admin']
 
 // The public register's ID: f- and 32 hex characters (D-80, D-101).
@@ -42,8 +47,8 @@ const addressSchema = Joi.object({
 const locationSchema = Joi.object({
   type: Joi.string().valid('Point'),
   coordinates: Joi.array().ordered(
-    Joi.number().min(-180).max(180).required(),
-    Joi.number().min(-90).max(90).required()
+    Joi.number().min(NEGATIVE_MAX_COORDINATE).max(MAX_COORDINATE).required(),
+    Joi.number().min(NEGATIVE_MIN_COORDINATE).max(MIN_COORDINATE).required()
   )
 })
 
