@@ -1,6 +1,7 @@
 import {
   testFacilitiesSchema,
-  testReportingYearSchema
+  testReportingYearSchema,
+  exampleFacilities
 } from '#/test-data/schemas.js'
 import {
   emptyCollections,
@@ -14,6 +15,16 @@ import {
 // when TEST_DATA_ENABLED is true, and never in prod (src/config.js).
 
 export const testDataRoutes = [
+  {
+    method: 'GET',
+    path: '/test-data/facilities/example',
+    options: {
+      tags: ['api'],
+      description: 'the 8 facilities, for the admin frontend to start from',
+      response: { status: { 200: testFacilitiesSchema } }
+    },
+    handler: (request, h) => h.response(exampleFacilities)
+  },
   {
     method: 'POST',
     path: '/test-data/facilities',
