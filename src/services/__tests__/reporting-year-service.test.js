@@ -1,8 +1,8 @@
 import { MongoClient } from 'mongodb'
 
-import { getOpenReportingYear } from '#/services/reporting-year-service.js'
+import { getNewestOpenReportingYear } from '#/services/reporting-year-service.js'
 
-describe('#getOpenReportingYear', () => {
+describe('#getNewestOpenReportingYear', () => {
   let client
   let db
 
@@ -19,28 +19,34 @@ describe('#getOpenReportingYear', () => {
     await client.close()
   })
 
-  test('Should give the one open year', async () => {
+  test('Should give the open year', async () => {
     await db.collection('reporting_years').insertMany([
       { _id: 2024, status: 'published' },
       { _id: 2025, status: 'open' },
       { _id: 2026, status: 'closed' }
     ])
 
-    expect(await getOpenReportingYear(db)).toBe(2025)
+    expect(await getNewestOpenReportingYear(db)).toBe(2025)
   })
 
-  test.each([
-    ['no year is open', [], 'No reporting year is open'],
-    ['two years are open', [2025, 2026], 'More than one reporting year is open']
-  ])('Should answer 409 when %s', async (_name, openYears, message) => {
-    for (const year of openYears) {
-      await db
-        .collection('reporting_years')
-        .insertOne({ _id: year, status: 'open' })
-    }
+  test('Should give the newest open year when an older one is reopened for corrections', async () => {
+    // The older year goes in first, so the test fails unless the newest is picked.
+    await db.collection('reporting_years').insertMany([
+      { _id: 2023, status: 'open' },
+      { _id: 2024, status: 'closed' },
+      { _id: 2025, status: 'open' }
+    ])
 
-    await expect(getOpenReportingYear(db)).rejects.toMatchObject({
-      message,
+    expect(await getNewestOpenReportingYear(db)).toBe(2025)
+  })
+
+  test('Should answer 409 when no year is open', async () => {
+    await db
+      .collection('reporting_years')
+      .insertOne({ _id: 2025, status: 'closed' })
+
+    await expect(getNewestOpenReportingYear(db)).rejects.toMatchObject({
+      message: 'No reporting year is open',
       output: { statusCode: 409 }
     })
   })
