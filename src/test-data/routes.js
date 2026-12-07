@@ -23,7 +23,7 @@ export const testDataRoutes = [
       description: 'the 8 facilities, for the admin frontend to start from',
       response: { status: { 200: testFacilitiesSchema } }
     },
-    handler: (request, h) => h.response(exampleFacilities)
+    handler: (_request, h) => h.response(exampleFacilities)
   },
   {
     method: 'POST',
