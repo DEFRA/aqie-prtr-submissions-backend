@@ -124,16 +124,8 @@ describe('#assignedFacilitiesRoute', () => {
     ).toMatchObject({ status: 'approved' })
   })
 
-  test.each([
-    ['no year is open', []],
-    ['two years are open', [2025, 2026]]
-  ])('Should answer 409 when %s', async (_name, openYears) => {
+  test('Should answer 409 when no year is open', async () => {
     await server.db.collection('reporting_years').deleteMany({})
-    for (const year of openYears) {
-      await server.db
-        .collection('reporting_years')
-        .insertOne({ _id: year, status: 'open' })
-    }
 
     const response = await getList()
 

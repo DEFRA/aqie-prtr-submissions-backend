@@ -36,6 +36,12 @@ describe('#testDataRoutes', () => {
       await createServerWith('true')
     })
 
+    test('Should return the example facilities', async () => {
+      const response = await call('GET', '/test-data/facilities/example')
+      expect(response.statusCode).toBe(200)
+      expect(response.result).toEqual(TEST_FACILITIES)
+    })
+
     test('Should save the 8 test facilities', async () => {
       const response = await call(
         'POST',
@@ -157,6 +163,7 @@ describe('#testDataRoutes', () => {
     })
 
     test.each([
+      ['GET', '/test-data/facilities/example'],
       ['POST', '/test-data/facilities'],
       ['POST', '/test-data/reporting-years'],
       ['DELETE', '/test-data'],

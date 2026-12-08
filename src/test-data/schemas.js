@@ -12,7 +12,8 @@ import {
   REPORTING_YEAR_STATUSES,
   reportingYearSchema
 } from '#/schemas/reporting-year-schema.js'
-const exampleFacilities = JSON.parse(
+
+export const exampleFacilities = JSON.parse(
   readFileSync(new URL('./facilities.json', import.meta.url), 'utf8')
 )
 export const testFacilitiesSchema = Joi.array()

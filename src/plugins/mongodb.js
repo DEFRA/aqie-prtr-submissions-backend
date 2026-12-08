@@ -54,7 +54,12 @@ async function createIndexes(db) {
     }
   ])
 
-  await db
-    .collection('draft_facility_reports')
-    .createIndex({ nationalId: 1, reportingYear: 1 }, { unique: true })
+  await db.collection('draft_facility_reports').createIndexes([
+    { key: { nationalId: 1, reportingYear: 1 }, unique: true }, // One report per facility per year, even under two National IDs.
+    {
+      key: { internalFacilityId: 1, reportingYear: 1 },
+      unique: true,
+      partialFilterExpression: { internalFacilityId: { $type: 'string' } }
+    }
+  ])
 }
