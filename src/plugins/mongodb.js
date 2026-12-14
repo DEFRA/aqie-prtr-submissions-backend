@@ -64,5 +64,5 @@ async function createIndexes(db) {
   ])
 
   //The pollutants call finds the pollutants for one medium.
-  await db.collection('pollutants').createIndexes([{ key: { mediumCode: 1 } }])
+  await db.collection('pollutants').createIndexes([{ key: { mediumCodes: 1 } }])
 }
