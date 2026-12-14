@@ -43,7 +43,9 @@ function withMisspeltField(record) {
 describe('#lookupImportService', () => {
   let client
   let db
-  let folder // The service reads ENVIRONMENT through src/config.js when it's imported.
+  let folder 
+  
+  // The service reads ENVIRONMENT through src/config.js when it's imported.
 
   async function serviceIn(environment) {
     vi.stubEnv('ENVIRONMENT', environment)

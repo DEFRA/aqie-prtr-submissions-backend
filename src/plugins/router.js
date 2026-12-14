@@ -6,7 +6,7 @@ import {
   openFacilityReportRoute,
   getFacilityReportRoute
 } from '#/routes/facility-reports.js'
-import { getPollutantsRoute } from '../routes/pollutants.js'
+import { getPollutantsRoute } from '#/routes/pollutants.js'
 
 export const router = {
   plugin: {
