@@ -26,6 +26,14 @@ describe('#mongoDb', () => {
     test('MongoDb should have expected namespace', () => {
       expect(server.db.namespace).toBe('aqie-prtr-submissions-backend')
     })
+
+    test('Should index the pollutants by medium', async () => {
+      const indexes = await server.db.collection('pollutants').indexes()
+
+      expect(indexes).toContainEqual(
+        expect.objectContaining({ key: { mediumCodes: 1 } })
+      )
+    })
   })
 
   describe('Shut down', () => {

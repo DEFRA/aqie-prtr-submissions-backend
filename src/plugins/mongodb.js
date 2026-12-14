@@ -62,4 +62,7 @@ async function createIndexes(db) {
       partialFilterExpression: { internalFacilityId: { $type: 'string' } }
     }
   ])
+
+  //The pollutants call finds the pollutants for one medium.
+  await db.collection('pollutants').createIndexes([{ key: { mediumCode: 1 } }])
 }
