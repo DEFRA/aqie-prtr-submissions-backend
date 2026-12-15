@@ -6,6 +6,7 @@ import {
   openFacilityReportRoute,
   getFacilityReportRoute
 } from '#/routes/facility-reports.js'
+import { getPollutantsRoute } from '#/routes/pollutants.js'
 
 export const router = {
   plugin: {
@@ -14,6 +15,7 @@ export const router = {
       server.route([health])
       server.route(assignedFacilitiesRoute)
       server.route([openFacilityReportRoute, getFacilityReportRoute])
+      server.route(getPollutantsRoute)
 
       if (config.get('testData.isEnabled') === true) {
         server.route(testDataRoutes)
