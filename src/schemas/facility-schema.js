@@ -20,7 +20,7 @@ const NEGATIVE_MIN_COORDINATE = -90
 
 export const FACILITY_DATA_SOURCES = ['ricardo-tsv', 'uk-registry', 'admin']
 
-// The public register's ID: f- and 32 hex characters (D-80, D-101).
+// The public register's ID: f- and 32 hex characters.
 export const internalFacilityIdSchema = Joi.string().pattern(/^f-[0-9a-f]{32}$/)
 
 export const nationalIdSchema = Joi.string().trim().min(1)
@@ -53,7 +53,7 @@ const locationSchema = Joi.object({
 })
 
 const competentAuthoritySchema = Joi.object({
-  agency: Joi.object({ acronym: nullableString, name: nullableString }), // Zero or one authority (D-98).
+  agency: Joi.object({ acronym: nullableString, name: nullableString }), // Zero or one authority.
   regulatoryAuthority: Joi.object({
     code: nullableString,
     name: nullableString

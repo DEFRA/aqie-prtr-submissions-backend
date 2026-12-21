@@ -43,9 +43,7 @@ function withMisspeltField(record) {
 describe('#lookupImportService', () => {
   let client
   let db
-  let folder
-
-  // The service reads ENVIRONMENT through src/config.js when it's imported.
+  let folder // The service reads ENVIRONMENT through src/config.js when it's imported.
 
   async function serviceIn(environment) {
     vi.stubEnv('ENVIRONMENT', environment)
@@ -97,16 +95,14 @@ describe('#lookupImportService', () => {
 
       const results = await importLookupLists(db)
 
-      expect(results).toEqual([
-        {
-          name: 'pollutants',
-          isChanged: true,
-          added: 113,
-          updated: 0,
-          deleted: 0,
-          keptIds: []
-        }
-      ])
+      expect(results).toContainEqual({
+        name: 'pollutants',
+        isChanged: true,
+        added: 113,
+        updated: 0,
+        deleted: 0,
+        keptIds: []
+      })
       const pollutants = db.collection('pollutants')
       expect(await pollutants.countDocuments({ _id: { $type: 'int' } })).toBe(
         113
@@ -116,15 +112,18 @@ describe('#lookupImportService', () => {
           categoryVersionDate: { $type: 'date' }
         })
       ).toBe(97)
-      expect(await pollutants.findOne({ _id: 3 })).toMatchObject({
+      const co2 = await pollutants.findOne({ _id: 3 })
+      expect(co2).toMatchObject({
         code: 'CO2',
         name: 'Carbon dioxide (CO2)',
         isActive: true,
         mediumCodes: ['AIR'],
         isNrwOnly: false,
-        createdBy: 'import:lookup-lists',
-        updatedBy: 'import:lookup-lists'
+        createdAt: expect.any(Date),
+        updatedAt: expect.any(Date)
       })
+      expect(co2).not.toHaveProperty('createdBy')
+      expect(co2).not.toHaveProperty('updatedBy')
     })
 
     test('Should record the file fingerprint, and not import the same file again', async () => {
@@ -137,7 +136,10 @@ describe('#lookupImportService', () => {
       const before = await db.collection('pollutants').findOne({ _id: 3 })
       const results = await importLookupLists(db)
 
-      expect(results).toEqual([{ name: 'pollutants', isChanged: false }])
+      expect(results).toEqual([
+        { name: 'pollutants', isChanged: false },
+        { name: 'methods', isChanged: false }
+      ])
       expect(
         await db.collection('lookup_imports').findOne({ _id: 'pollutants' })
       ).toMatchObject({
@@ -158,9 +160,100 @@ describe('#lookupImportService', () => {
       const results = await importLookupLists(db)
 
       expect(results).toEqual([
-        expect.objectContaining({ isChanged: true, added: 113 })
+        expect.objectContaining({ isChanged: true, added: 113 }),
+        { name: 'methods', isChanged: false }
       ])
       expect(await db.collection('pollutants').countDocuments()).toBe(113)
+    })
+  })
+
+  describe('The methods file in src/lookups', () => {
+    test('Should import all 22 methods, keyed by their code', async () => {
+      const { importLookupLists } = await serviceIn('local')
+
+      const results = await importLookupLists(db)
+
+      expect(results).toContainEqual({
+        name: 'methods',
+        isChanged: true,
+        added: 22,
+        updated: 0,
+        deleted: 0,
+        keptIds: []
+      })
+      expect(
+        await db.collection('methods').findOne({ _id: 'M_INT' })
+      ).toMatchObject({
+        methodTypeCode: 'M_INT',
+        methodBasisCode: 'Measured',
+        methodDescription:
+          'Internationally approved CEN or ISO measurement standard.',
+        isReleaseMethod: true,
+        isTransferMethod: true,
+        ricardoMethodId: null,
+        isActive: true,
+        displayName: 'International ISO or CEN standard',
+        acronym: 'INT'
+      }) // Ricardo's code for INT: kept, because old reports use it, but no
+      // longer offered.
+      expect(
+        await db.collection('methods').findOne({ _id: 'M_ISO' })
+      ).toMatchObject({ ricardoMethodId: 1, isActive: false }) // Kept, because old reports use it, but no longer offered.
+      expect(
+        await db.collection('methods').findOne({ _id: 'M_SSC' })
+      ).toMatchObject({ isActive: false, displayName: null, acronym: null })
+    }) // The public site shows a method's description, looked up by its code,
+    // so old and new INT items must read the same there.
+
+    test.each([
+      ['M_INT', 'M_ISO'],
+      ['C_INT', 'C_ISO']
+    ])(
+      'Should give %s the same public text as %s',
+      async (newCode, oldCode) => {
+        const { importLookupLists } = await serviceIn('local')
+        await importLookupLists(db)
+        const methods = db.collection('methods')
+        const projection = {
+          _id: 0,
+          methodBasisCode: 1,
+          methodTypeName: 1,
+          methodDescription: 1,
+          isReleaseMethod: 1,
+          isTransferMethod: 1
+        }
+
+        expect(await methods.findOne({ _id: newCode }, { projection })).toEqual(
+          await methods.findOne({ _id: oldCode }, { projection })
+        )
+      }
+    )
+
+    test('Should refuse a method on a page with no display name, and write nothing', async () => {
+      const { importLookupList } = await serviceIn('local')
+      const { methodSchema } = await import('#/schemas/method-schema.js')
+      const unnamed = {
+        _id: 'M_INT',
+        methodTypeCode: 'M_INT',
+        methodBasisCode: 'Measured',
+        methodTypeName: null,
+        methodDescription: null,
+        isReleaseMethod: true,
+        isTransferMethod: true,
+        ricardoMethodId: null,
+        isActive: true,
+        displayName: null,
+        acronym: 'INT'
+      }
+
+      await expect(
+        importLookupList(db, {
+          name: 'methods',
+          recordSchema: methodSchema,
+          file: await fileWith([unnamed], 'methods.json')
+        })
+      ).rejects.toThrow('"[0].displayName" contains an invalid value')
+      expect(await db.collection('methods').countDocuments()).toBe(0)
     })
   })
 
@@ -207,8 +300,7 @@ describe('#lookupImportService', () => {
           await db.collection('pollutants').findOne({ _id: 1 })
         ).toMatchObject({
           name: 'Corrected name',
-          createdAt: correctedBefore.createdAt,
-          createdBy: 'import:lookup-lists'
+          createdAt: correctedBefore.createdAt
         })
         expect(await db.collection('pollutants').findOne({ _id: 2 })).toEqual(
           unchangedBefore
