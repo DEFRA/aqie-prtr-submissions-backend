@@ -9,7 +9,9 @@ const logger = createLogger()
 
 const DUPLICATE_KEY = 11000
 
-const STATUS_WHEN_OPENED = 'not-started'
+// The report is made when the operator clicks Start report, so it starts
+// in progress (D-151).
+const STATUS_WHEN_OPENED = 'in-progress'
 
 const EDITABLE_STATUSES = new Set(['not-started', 'in-progress', 'rejected'])
 /**
@@ -35,8 +37,7 @@ export async function openFacilityReport(db, { nationalId, reportingYear }) {
           includeResultMetadata: true
         }
       )
-    const reportId = report._id.toHexString()
-    // `upserted` is set only when this call created the report.
+    const reportId = report._id.toHexString() // `upserted` is set only when this call created the report.
     if (lastErrorObject?.upserted) {
       logger.info(
         `Created report ${reportId} for facility ${nationalId}, reporting year ${reportingYear}`
