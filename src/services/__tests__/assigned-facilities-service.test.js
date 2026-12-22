@@ -8,6 +8,9 @@ vi.mock('#/common/helpers/logging/logger.js', () => ({
   createLogger: () => ({ warn })
 }))
 
+// What a facility with no address in facilities gets.
+const NO_ADDRESS = { streetName: null, cityName: null, postcode: null }
+
 describe('#findAssignedFacilities', () => {
   let client
   let db
@@ -52,14 +55,49 @@ describe('#findAssignedFacilities', () => {
         reportId: insertedIds[0].toHexString(),
         nationalId: 'E11_178',
         facilityName: 'Michelmersh Brick',
+        address: NO_ADDRESS,
         status: 'rejected'
       },
       {
         reportId: null,
         nationalId: 'E11_175',
         facilityName: 'Wavin Limited',
+        address: NO_ADDRESS,
         status: 'not-started'
       }
+    ])
+  })
+
+  test('Should give the address lines the start page shows, with null for a missing one', async () => {
+    await givenFacilities([
+      {
+        nationalId: 'E11_175',
+        facilityName: 'Wavin Limited',
+        address: {
+          streetName: 'Crow Edge',
+          cityName: 'Sheffield',
+          postcode: 'S36 4HG',
+          countyName: 'South Yorkshire',
+          countryName: 'United Kingdom'
+        }
+      },
+      {
+        nationalId: 'E11_178',
+        facilityName: 'Michelmersh Brick',
+        address: { streetName: 'Grimethorpe', cityName: null }
+      },
+      { nationalId: 'E11_179', facilityName: 'Ardagh Glass Barnsley' }
+    ])
+
+    const facilities = await findAssignedFacilities(db, {
+      nationalIds: ['E11_175', 'E11_178', 'E11_179'],
+      reportingYear: 2025
+    })
+
+    expect(facilities.map(({ address }) => address)).toEqual([
+      NO_ADDRESS,
+      { streetName: 'Grimethorpe', cityName: null, postcode: null },
+      { streetName: 'Crow Edge', cityName: 'Sheffield', postcode: 'S36 4HG' }
     ])
   }) // Only both the capitals rule and the National ID tie-break give this order.
 

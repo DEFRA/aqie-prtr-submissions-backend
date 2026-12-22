@@ -22,7 +22,7 @@ export const openFacilityReportRoute = {
     tags: ['api'],
     description: "Open a facility's report",
     notes:
-      "Opens the facility's report for the newest open reporting year: creates it the first time, copying the facility's details, and returns the same report after that. Send the credential as Authorization: Bearer <credential>",
+      "Opens the facility's report for the newest open reporting year: creates it the first time, in progress, copying the facility's details, and returns the same report, unchanged, after that. Send the credential as Authorization: Bearer <credential>",
     validate: { payload: openFacilityReportPayloadSchema },
     response: { status: { 200: openedFacilityReportSchema } }
   },
