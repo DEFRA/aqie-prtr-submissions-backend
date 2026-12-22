@@ -65,4 +65,9 @@ async function createIndexes(db) {
 
   //The pollutants call finds the pollutants for one medium.
   await db.collection('pollutants').createIndexes([{ key: { mediumCodes: 1 } }])
+
+  // A report's history, in order, for the review page.
+  await db
+    .collection('facility_report_logs')
+    .createIndexes([{ key: { reportId: 1, changedAt: 1 } }])
 }
