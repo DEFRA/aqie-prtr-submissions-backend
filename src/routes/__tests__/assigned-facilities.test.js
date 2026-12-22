@@ -8,17 +8,32 @@ const FACILITIES = [
   {
     internalFacilityId: `f-${'1'.repeat(32)}`,
     nationalId: 'E11_175',
-    facilityName: 'Wavin Limited'
+    facilityName: 'Wavin Limited',
+    address: {
+      streetName: 'Crow Edge',
+      cityName: 'Sheffield',
+      postcode: 'S36 4HG'
+    }
   },
   {
     internalFacilityId: `f-${'2'.repeat(32)}`,
     nationalId: 'E119_160',
-    facilityName: 'Ibstock Brick Limited'
+    facilityName: 'Ibstock Brick Limited',
+    address: {
+      streetName: 'Station Lane, Birtley',
+      cityName: 'Chester-le-Street',
+      postcode: 'DH2 1AJ'
+    }
   },
   {
     internalFacilityId: `f-${'3'.repeat(32)}`,
     nationalId: 'E11_178',
-    facilityName: 'Michelmersh Brick'
+    facilityName: 'Michelmersh Brick',
+    address: {
+      streetName: 'Grimethorpe',
+      cityName: 'Barnsley',
+      postcode: 'S72 7BE'
+    }
   }
 ]
 
@@ -81,18 +96,33 @@ describe('#assignedFacilitiesRoute', () => {
           reportId: null,
           nationalId: 'E119_160',
           facilityName: 'Ibstock Brick Limited',
+          address: {
+            streetName: 'Station Lane, Birtley',
+            cityName: 'Chester-le-Street',
+            postcode: 'DH2 1AJ'
+          },
           status: 'not-started'
         },
         {
           reportId: insertedId.toHexString(),
           nationalId: 'E11_178',
           facilityName: 'Michelmersh Brick',
+          address: {
+            streetName: 'Grimethorpe',
+            cityName: 'Barnsley',
+            postcode: 'S72 7BE'
+          },
           status: 'in-progress'
         },
         {
           reportId: null,
           nationalId: 'E11_175',
           facilityName: 'Wavin Limited',
+          address: {
+            streetName: 'Crow Edge',
+            cityName: 'Sheffield',
+            postcode: 'S36 4HG'
+          },
           status: 'not-started'
         }
       ]
