@@ -30,7 +30,6 @@ export async function findOfferedPollutants(
   db,
   { nationalId, section, mediumCode }
 ) {
-
   // The two reads don't depend on each other, so they run together.
   const [isNrwFacility, pollutants] = await Promise.all([
     isRegulatedByNrw(db, nationalId),
