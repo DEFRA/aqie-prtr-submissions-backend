@@ -2,7 +2,7 @@
 List my facilities (GET /assigned-facilities): the open reporting year, and
 each facility the signed-in person reports on, with its address and its
 report for that year.
- */
+*/
 import Joi from 'joi'
 import { nationalIdSchema } from '#/schemas/facility-schema.js'
 import { reportIdSchema, reportStatusSchema } from '#/schemas/report-schema.js'
