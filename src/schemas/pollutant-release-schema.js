@@ -16,7 +16,7 @@ import { MEDIUM_CODES } from '#/schemas/pollutant-schema.js'
 const KILOGRAMS = 'KGM'
 // A technical limit, so a very long text can't be stored. Not a business
 // rule: change it if UX gives one.
-const MAX_DESIGNATION_LENGTH = 255
+export const MAX_DESIGNATION_LENGTH = 255
 
 function kilogramsSchema(valueSchema) {
   return Joi.object({

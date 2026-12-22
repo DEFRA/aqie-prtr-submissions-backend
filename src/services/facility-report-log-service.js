@@ -9,7 +9,7 @@ const logger = createLogger()
 // An operator signs in with their facility's link, so a change is traced to
 // the link, never to a person. The link itself is never stored: it works
 // like a password.
-export const CHANGED_BY_FACILITY_LINK = 'facility-link'
+const CHANGED_BY_FACILITY_LINK = 'facility-link'
 /**
 Records that an operator added an item. Called after the item is saved.
 The two writes aren't in one transaction, because the local and test

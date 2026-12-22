@@ -11,7 +11,11 @@ const DUPLICATE_KEY = 11000
 
 const STATUS_WHEN_OPENED = 'not-started'
 
-const EDITABLE_STATUSES = new Set(['not-started', 'in-progress', 'rejected'])
+export const EDITABLE_STATUSES = new Set([
+  'not-started',
+  'in-progress',
+  'rejected'
+])
 /**
 Opens the facility's report for the year: creates it the first time,
 copying the facility's details, and finds the same one after that.

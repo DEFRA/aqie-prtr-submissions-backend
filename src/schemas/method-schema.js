@@ -11,7 +11,7 @@ copy of this list needs M_INT and C_INT too.
 
 The pages show each method's full name with its acronym, e.g.
 "International ISO or CEN standard (INT)": that is `displayName` and
-`acronym` (the design board of 15 Dec 2026). A method the pages no longer
+`acronym`. A method the pages no longer
 offer stays in the list, inactive, because old reports use it.
 
 The public flags `isReleaseMethod` and `isTransferMethod` are kept but not
@@ -25,6 +25,10 @@ export const CALCULATED = 'Calculated'
 export const ESTIMATED = 'Estimated'
 // "How did you get the data?" Unspecified is only in old reports.
 export const METHOD_BASIS_CODES = [MEASURED, CALCULATED, ESTIMATED]
+
+//Estimated had no method page: the item gets this method, as in the public site's list.
+export const ESTIMATED_METHOD_TYPE_CODE = 'E'
+
 // The methods that also need the "ISO or CEN designation": "International
 // ISO or CEN standard (INT)" on both pages.
 export const METHODS_NEEDING_DESIGNATION = ['M_INT', 'C_INT']

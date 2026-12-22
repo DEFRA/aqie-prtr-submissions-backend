@@ -1,3 +1,4 @@
+import { statusCodes } from '#/common/constants/status-codes.js'
 import { readBearerCredential } from '#/common/helpers/bearer-credential.js'
 import { reportIdParamsSchema } from '#/schemas/facility-report-schema.js'
 import {
@@ -23,7 +24,7 @@ export const addPollutantReleaseRoute = {
       params: reportIdParamsSchema,
       payload: newPollutantReleaseSchema
     },
-    response: { status: { 201: addedItemSchema } }
+    response: { status: { [statusCodes.created]: addedItemSchema } }
   },
   async handler(request, h) {
     const { reportId } = request.params
@@ -42,6 +43,6 @@ export const addPollutantReleaseRoute = {
       report,
       release: request.payload
     })
-    return h.response({ itemId }).code(201)
+    return h.response({ itemId }).code(statusCodes.created)
   }
 }

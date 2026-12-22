@@ -22,3 +22,15 @@ export async function findMethods(db, { methodBasisCode }) {
     isDesignationRequired: METHODS_NEEDING_DESIGNATION.includes(_id)
   }))
 }
+
+// true when the pages offer the method for the basis, e.g. M_INT for
+// Measured. E, for Estimated, is offered without a page.
+export async function isOfferedMethod(db, { methodTypeCode, methodBasisCode }) {
+  const count = await db
+    .collection('methods')
+    .countDocuments(
+      { _id: methodTypeCode, methodBasisCode, isActive: true },
+      { limit: 1 }
+    )
+  return count === 1
+}

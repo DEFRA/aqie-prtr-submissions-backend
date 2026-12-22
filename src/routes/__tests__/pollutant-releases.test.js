@@ -1,22 +1,33 @@
 import { ObjectId } from 'mongodb'
+import { statusCodes } from '#/common/constants/status-codes.js'
+import { MAX_DESIGNATION_LENGTH } from '#/schemas/pollutant-release-schema.js'
 import { checkAccess } from '#/services/access-service.js'
 
 vi.mock('#/services/access-service.js', () => ({ checkAccess: vi.fn() }))
 
 const AUTH = { authorization: 'Bearer abc' }
-const UNKNOWN_REPORT_ID = '0'.repeat(24)
+const UNKNOWN_REPORT_ID = new ObjectId().toHexString()
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+const REPORTING_YEAR = 2025
 
-// A facility NRW regulates, and one it doesn't.
+// Pollutants in src/lookups/pollutants.json, which the server loads.
+const CARBON_DIOXIDE = 3 // Released to air.
+const ARSENIC = 17 // Released to air, water and land.
+const TOTAL_ORGANIC_CARBON = 76 // Released to water only.
+const PESTICIDES = 93 // Released to water, and no longer offered.
+const BERYLLIUM = 213 // One of NRW's extras, for air.
+const UNKNOWN_POLLUTANT = 9999
+
+// A facility NRW doesn't regulate, and one it does.
 const NON_NRW_FACILITY = {
-  internalFacilityId: `f-${'1'.repeat(32)}`,
+  internalFacilityId: 'f-11111111111111111111111111111111',
   nationalId: 'E119_160',
   facilityName: 'John Doe Bricks Ltd',
   competentAuthority: { agency: { acronym: 'EA', name: 'Environment Agency' } }
 }
 const NRW_FACILITY = {
-  internalFacilityId: `f-${'2'.repeat(32)}`,
+  internalFacilityId: 'f-22222222222222222222222222222222',
   nationalId: 'W119_160',
   facilityName: 'Jane Doe Steel Ltd',
   competentAuthority: {
@@ -27,7 +38,7 @@ const NRW_FACILITY = {
 // Carbon dioxide released to air, measured by a CEN or ISO standard.
 const RELEASE = {
   mediumCode: 'AIR',
-  pollutantId: 3,
+  pollutantId: CARBON_DIOXIDE,
   totalQuantity: { value: 200000.7, unit: 'KGM' },
   accidentalQuantity: { value: 0, unit: 'KGM' },
   methodBasisCode: 'Measured',
@@ -38,7 +49,7 @@ const RELEASE = {
 function newReport(nationalId) {
   return {
     nationalId,
-    reportingYear: 2025,
+    reportingYear: REPORTING_YEAR,
     facilityName: 'A facility',
     status: 'in-progress',
     pollutantReleases: [],
@@ -74,13 +85,18 @@ describe('#addPollutantReleaseRoute', () => {
       .insertMany(structuredClone([NON_NRW_FACILITY, NRW_FACILITY]))
     await server.db
       .collection('reporting_years')
-      .insertOne({ _id: 2025, status: 'open' })
+      .insertOne({ _id: REPORTING_YEAR, status: 'open' })
     const { insertedIds } = await server.db
       .collection('draft_facility_reports')
-      .insertMany([newReport('E119_160'), newReport('W119_160')])
+      .insertMany([
+        newReport(NON_NRW_FACILITY.nationalId),
+        newReport(NRW_FACILITY.nationalId)
+      ])
     englishReportId = insertedIds[0].toHexString()
     welshReportId = insertedIds[1].toHexString()
-    checkAccess.mockResolvedValue({ nationalIds: ['E119_160', 'W119_160'] })
+    checkAccess.mockResolvedValue({
+      nationalIds: [NON_NRW_FACILITY.nationalId, NRW_FACILITY.nationalId]
+    })
   })
 
   afterAll(async () => {
@@ -117,7 +133,7 @@ describe('#addPollutantReleaseRoute', () => {
 
   async function savedRelease(release) {
     const response = await addRelease(englishReportId, release)
-    expect(response.statusCode).toBe(201)
+    expect(response.statusCode).toBe(statusCodes.created)
     const [item] = (await findReport(englishReportId)).pollutantReleases
     return item
   }
@@ -126,19 +142,19 @@ describe('#addPollutantReleaseRoute', () => {
     test("Should add the release with the pollutant's details, and answer with its new itemId", async () => {
       const response = await addRelease(englishReportId, RELEASE)
 
-      expect(response.statusCode).toBe(201)
+      expect(response.statusCode).toBe(statusCodes.created)
       const { itemId } = response.result
       expect(itemId).toMatch(UUID_V4)
       expect((await findReport(englishReportId)).pollutantReleases).toEqual([
         {
           itemId,
           mediumCode: 'AIR',
-          pollutantId: 3,
+          pollutantId: CARBON_DIOXIDE,
           pollutantCode: 'CO2',
           pollutantName: 'Carbon dioxide (CO2)',
           pollutantCategoryCode: 'GRHGAS',
-          totalQuantity: { value: 200000.7, unit: 'KGM' },
-          accidentalQuantity: { value: 0, unit: 'KGM' },
+          totalQuantity: RELEASE.totalQuantity,
+          accidentalQuantity: RELEASE.accidentalQuantity,
           methodBasisCode: 'Measured',
           methodTypeCode: 'M_INT',
           methodDesignation: 'EN 14385',
@@ -147,7 +163,7 @@ describe('#addPollutantReleaseRoute', () => {
       ])
       expect(checkAccess).toHaveBeenCalledWith({
         credential: 'abc',
-        reportingYear: 2025
+        reportingYear: REPORTING_YEAR
       })
     })
 
@@ -178,13 +194,13 @@ describe('#addPollutantReleaseRoute', () => {
 
         const response = await addRelease(englishReportId, RELEASE)
 
-        expect(response.statusCode).toBe(201)
+        expect(response.statusCode).toBe(statusCodes.created)
         expect((await findReport(englishReportId)).status).toBe(status)
       }
     )
 
     test('Should add the same pollutant for another type of release', async () => {
-      const arsenic = { ...RELEASE, pollutantId: 17 }
+      const arsenic = { ...RELEASE, pollutantId: ARSENIC }
 
       const toAir = await addRelease(englishReportId, arsenic)
       const toWater = await addRelease(englishReportId, {
@@ -192,7 +208,10 @@ describe('#addPollutantReleaseRoute', () => {
         mediumCode: 'WATER'
       })
 
-      expect([toAir.statusCode, toWater.statusCode]).toEqual([201, 201])
+      expect([toAir.statusCode, toWater.statusCode]).toEqual([
+        statusCodes.created,
+        statusCodes.created
+      ])
       const { pollutantReleases } = await findReport(englishReportId)
       expect(pollutantReleases.map(({ mediumCode }) => mediumCode)).toEqual([
         'AIR',
@@ -236,19 +255,19 @@ describe('#addPollutantReleaseRoute', () => {
     test('Should accept an accidental amount equal to the total', async () => {
       const item = await savedRelease({
         ...RELEASE,
-        accidentalQuantity: { value: 200000.7, unit: 'KGM' }
+        accidentalQuantity: RELEASE.totalQuantity
       })
 
-      expect(item.accidentalQuantity.value).toBe(200000.7)
+      expect(item.accidentalQuantity).toEqual(RELEASE.totalQuantity)
     })
 
     test("Should add one of NRW's extra pollutants for a facility NRW regulates", async () => {
       const response = await addRelease(welshReportId, {
         ...RELEASE,
-        pollutantId: 213
+        pollutantId: BERYLLIUM
       })
 
-      expect(response.statusCode).toBe(201)
+      expect(response.statusCode).toBe(statusCodes.created)
     })
   })
 
@@ -258,22 +277,24 @@ describe('#addPollutantReleaseRoute', () => {
         headers: {}
       })
 
-      expect(response.statusCode).toBe(401)
+      expect(response.statusCode).toBe(statusCodes.unauthorized)
       expect(checkAccess).not.toHaveBeenCalled()
     })
 
     test('Should answer 404 for an unknown report ID', async () => {
       const response = await addRelease(UNKNOWN_REPORT_ID, RELEASE)
 
-      expect(response.statusCode).toBe(404)
+      expect(response.statusCode).toBe(statusCodes.notFound)
     })
 
     test("Should answer 403 for another facility's report", async () => {
-      checkAccess.mockResolvedValue({ nationalIds: ['E119_160'] })
+      checkAccess.mockResolvedValue({
+        nationalIds: [NON_NRW_FACILITY.nationalId]
+      })
 
       const response = await addRelease(welshReportId, RELEASE)
 
-      expect(response.statusCode).toBe(403)
+      expect(response.statusCode).toBe(statusCodes.forbidden)
       expect((await findReport(welshReportId)).pollutantReleases).toEqual([])
     })
 
@@ -284,7 +305,7 @@ describe('#addPollutantReleaseRoute', () => {
 
         const response = await addRelease(englishReportId, RELEASE)
 
-        expect(response.statusCode).toBe(409)
+        expect(response.statusCode).toBe(statusCodes.conflict)
         expect((await findReport(englishReportId)).pollutantReleases).toEqual(
           []
         )
@@ -300,7 +321,7 @@ describe('#addPollutantReleaseRoute', () => {
         totalQuantity: { value: 5, unit: 'KGM' }
       })
 
-      expect(response.statusCode).toBe(409)
+      expect(response.statusCode).toBe(statusCodes.conflict)
       expect(response.result.message).toBe(
         'This pollutant has already been added for this type of release'
       )
@@ -310,13 +331,19 @@ describe('#addPollutantReleaseRoute', () => {
     })
 
     test.each([
-      ['a pollutant that is not released to air', { pollutantId: 76 }],
+      [
+        'a pollutant that is not released to air',
+        { pollutantId: TOTAL_ORGANIC_CARBON }
+      ],
       [
         "one of NRW's extras for a facility NRW does not regulate",
-        { pollutantId: 213 }
+        { pollutantId: BERYLLIUM }
       ],
-      ['a pollutant that is no longer offered', { pollutantId: 223 }],
-      ['a pollutant that does not exist', { pollutantId: 9999 }],
+      [
+        'a pollutant that is no longer offered',
+        { pollutantId: PESTICIDES, mediumCode: 'WATER' }
+      ],
+      ['a pollutant that does not exist', { pollutantId: UNKNOWN_POLLUTANT }],
       [
         'a method of another basis',
         { methodBasisCode: 'Calculated', methodTypeCode: 'M_INT' }
@@ -334,7 +361,7 @@ describe('#addPollutantReleaseRoute', () => {
         ...change
       })
 
-      expect(response.statusCode).toBe(400)
+      expect(response.statusCode).toBe(statusCodes.badRequest)
       const report = await findReport(englishReportId)
       expect(report.pollutantReleases).toEqual([])
       expect(report).not.toHaveProperty('updatedAt')
@@ -348,7 +375,12 @@ describe('#addPollutantReleaseRoute', () => {
       ['no accidental amount', { accidentalQuantity: undefined }],
       [
         'an accidental amount over the total',
-        { accidentalQuantity: { value: 200000.8, unit: 'KGM' } }
+        {
+          accidentalQuantity: {
+            value: RELEASE.totalQuantity.value + 1,
+            unit: 'KGM'
+          }
+        }
       ],
       [
         'a negative accidental amount',
@@ -368,8 +400,8 @@ describe('#addPollutantReleaseRoute', () => {
       ['no designation for M_INT', { methodDesignation: undefined }],
       ['a blank designation for M_INT', { methodDesignation: '   ' }],
       [
-        'a designation over 255 characters',
-        { methodDesignation: 'x'.repeat(256) }
+        'a designation longer than the limit',
+        { methodDesignation: 'x'.repeat(MAX_DESIGNATION_LENGTH + 1) }
       ],
       [
         "the pollutant's name, which the backend copies",
@@ -382,14 +414,14 @@ describe('#addPollutantReleaseRoute', () => {
         ...change
       })
 
-      expect(response.statusCode).toBe(400)
+      expect(response.statusCode).toBe(statusCodes.badRequest)
       expect(checkAccess).not.toHaveBeenCalled()
     })
 
     test('Should answer 400 for an ID that is not a report ID', async () => {
       const response = await addRelease('abc', RELEASE)
 
-      expect(response.statusCode).toBe(400)
+      expect(response.statusCode).toBe(statusCodes.badRequest)
       expect(checkAccess).not.toHaveBeenCalled()
     })
   })
@@ -412,7 +444,7 @@ describe('#addPollutantReleaseRoute', () => {
     test('Should answer 409, and save nothing, when the report was sent after it was read', async () => {
       await expect(
         addWithReportAsRead(() => setStatus(englishReportId, 'submitted'))
-      ).rejects.toMatchObject({ output: { statusCode: 409 } })
+      ).rejects.toMatchObject({ output: { statusCode: statusCodes.conflict } })
 
       expect((await findReport(englishReportId)).pollutantReleases).toEqual([])
       expect(await logEntries()).toEqual([])
@@ -421,7 +453,7 @@ describe('#addPollutantReleaseRoute', () => {
     test('Should answer 409 when the same release was saved after the report was read', async () => {
       await expect(
         addWithReportAsRead(() => addRelease(englishReportId, RELEASE))
-      ).rejects.toMatchObject({ output: { statusCode: 409 } })
+      ).rejects.toMatchObject({ output: { statusCode: statusCodes.conflict } })
 
       expect(
         (await findReport(englishReportId)).pollutantReleases
