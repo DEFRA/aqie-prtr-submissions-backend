@@ -30,18 +30,15 @@ export async function findOfferedPollutants(
   db,
   { nationalId, section, mediumCode }
 ) {
-  const listMediumCode =
-    section === POLLUTANT_TRANSFERS ? TRANSFERS_MEDIUM_CODE : mediumCode
 
   // The two reads don't depend on each other, so they run together.
   const [isNrwFacility, pollutants] = await Promise.all([
     isRegulatedByNrw(db, nationalId),
     db
       .collection('pollutants')
-      .find(
-        { isActive: true, mediumCodes: listMediumCode },
-        { projection: { name: 1, categoryDescription: 1, isNrwOnly: 1 } }
-      )
+      .find(offeredFilter(section, mediumCode), {
+        projection: { name: 1, categoryDescription: 1, isNrwOnly: 1 }
+      })
       .toArray()
   ])
 

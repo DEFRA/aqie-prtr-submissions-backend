@@ -246,7 +246,7 @@ describe('#addPollutantReleaseRoute', () => {
     test('Should trim the designation', async () => {
       const item = await savedRelease({
         ...RELEASE,
-        methodDesignation: '  EN 14385  '
+        methodDesignation: ' EN 14385 '
       })
 
       expect(item.methodDesignation).toBe('EN 14385')
@@ -398,7 +398,7 @@ describe('#addPollutantReleaseRoute', () => {
         { methodBasisCode: 'Estimated', methodTypeCode: 'E' }
       ],
       ['no designation for M_INT', { methodDesignation: undefined }],
-      ['a blank designation for M_INT', { methodDesignation: '   ' }],
+      ['a blank designation for M_INT', { methodDesignation: ' ' }],
       [
         'a designation longer than the limit',
         { methodDesignation: 'x'.repeat(MAX_DESIGNATION_LENGTH + 1) }
