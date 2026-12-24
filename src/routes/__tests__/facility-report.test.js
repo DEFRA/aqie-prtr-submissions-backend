@@ -82,7 +82,7 @@ describe('#facilityReportRoutes', () => {
         internalFacilityId: FACILITY.internalFacilityId,
         inspireId: null,
         regulatoryAuthority: { code: 'E119', name: 'Doe Council' },
-        status: 'not-started',
+        status: 'in-progress',
         pollutantReleases: [],
         pollutantTransfers: [],
         wasteTransfers: []
@@ -97,7 +97,7 @@ describe('#facilityReportRoutes', () => {
       const first = await openReport()
       await server.db
         .collection('draft_facility_reports')
-        .updateOne({}, { $set: { status: 'in-progress' } })
+        .updateOne({}, { $set: { status: 'rejected' } })
 
       const second = await openReport()
 
@@ -107,7 +107,7 @@ describe('#facilityReportRoutes', () => {
       ).toBe(1)
       expect(
         await server.db.collection('draft_facility_reports').findOne()
-      ).toMatchObject({ status: 'in-progress' })
+      ).toMatchObject({ status: 'rejected' })
     })
 
     test('Should make one report when two people open it at the same time', async () => {
