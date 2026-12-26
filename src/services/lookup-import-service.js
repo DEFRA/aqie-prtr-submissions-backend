@@ -17,6 +17,7 @@ pollutant there, set `isActive: false` in the file.
 Every record is checked before anything is written. One bad record stops
 the start, and nothing changes.
 */
+
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { isDeepStrictEqual } from 'node:util'
@@ -24,6 +25,7 @@ import Joi from 'joi'
 import { BSON } from 'mongodb'
 import { config } from '#/config.js'
 import { createLogger } from '#/common/helpers/logging/logger.js'
+import { methodSchema } from '#/schemas/method-schema.js'
 import { pollutantSchema } from '#/schemas/pollutant-schema.js'
 const logger = createLogger()
 // Each list is imported into the collection of the same name. The other
@@ -33,20 +35,21 @@ const LOOKUP_LISTS = [
     name: 'pollutants',
     file: new URL('../lookups/pollutants.json', import.meta.url),
     recordSchema: pollutantSchema
+  },
+  {
+    name: 'methods',
+    file: new URL('../lookups/methods.json', import.meta.url),
+    recordSchema: methodSchema
   }
 ]
 const ENVIRONMENTS_THAT_DELETE = new Set(['local', 'dev', 'test'])
-const IMPORTED_BY = 'import:lookup-lists'
-const STAMP_FIELDS = new Set([
-  'createdAt',
-  'createdBy',
-  'updatedAt',
-  'updatedBy'
-])
+// Set by the import, not in the file. There's no createdBy or updatedBy,
+// because they would always name the import.
+const STAMP_FIELDS = new Set(['createdAt', 'updatedAt'])
 /**
- * Imports each list whose file has changed, and returns what happened to
- * each.
- */
+Imports each list whose file has changed, and returns what happened to
+each.
+*/
 export async function importLookupLists(db) {
   const results = []
   for (const list of LOOKUP_LISTS) {
@@ -55,10 +58,10 @@ export async function importLookupLists(db) {
   return results
 }
 /**
- * Imports one list, `{ name, file, recordSchema }`. Returns
- * `{ name, isChanged }` and, when it imported, `added`, `updated`, `deleted`
- * and `keptIds`.
- */
+Imports one list, `{ name, file, recordSchema }`. Returns
+`{ name, isChanged }` and, when it imported, `added`, `updated`, `deleted`
+and `keptIds`.
+*/
 export async function importLookupList(db, { name, file, recordSchema }) {
   const text = await readFile(file, 'utf8')
   const fileSha256 = createHash('sha256').update(text).digest('hex')
@@ -143,25 +146,21 @@ async function writeRecords(collection, records, isDeleting) {
         document: {
           ...record,
           createdAt: now,
-          createdBy: IMPORTED_BY,
-          updatedAt: now,
-          updatedBy: IMPORTED_BY
+          updatedAt: now
         }
       }
     })),
     // The whole record is replaced, so it matches the file exactly. Only when
-    // and by whom it was first created are kept.
+    // it was first created is kept.
     ...toUpdate.map((record) => {
-      const { createdAt, createdBy } = storedById.get(record._id)
+      const { createdAt } = storedById.get(record._id)
       return {
         replaceOne: {
           filter: { _id: record._id },
           replacement: {
             ...record,
             createdAt,
-            createdBy,
-            updatedAt: now,
-            updatedBy: IMPORTED_BY
+            updatedAt: now
           }
         }
       }

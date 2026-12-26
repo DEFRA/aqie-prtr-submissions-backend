@@ -6,6 +6,7 @@ import {
   openFacilityReportRoute,
   getFacilityReportRoute
 } from '#/routes/facility-reports.js'
+import { getMethodsRoute } from '#/routes/methods.js'
 import { getPollutantsRoute } from '#/routes/pollutants.js'
 
 export const router = {
@@ -16,6 +17,7 @@ export const router = {
       server.route(assignedFacilitiesRoute)
       server.route([openFacilityReportRoute, getFacilityReportRoute])
       server.route(getPollutantsRoute)
+      server.route(getMethodsRoute)
 
       if (config.get('testData.isEnabled') === true) {
         server.route(testDataRoutes)

@@ -1,7 +1,6 @@
 /**
-A report (draft_facility_reports, the submissions ERD, section 1): its ID
-and its statuses. What sets each status is in the ERD. The zero return
-comes in MVP 2 (D-130).
+A report (draft_facility_reports): its ID
+and its statuses. Zero returncomes in MVP 2.
 */
 import Joi from 'joi'
 export const REPORT_STATUSES = [
