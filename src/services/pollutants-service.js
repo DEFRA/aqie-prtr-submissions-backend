@@ -30,18 +30,14 @@ export async function findOfferedPollutants(
   db,
   { nationalId, section, mediumCode }
 ) {
-  const listMediumCode =
-    section === POLLUTANT_TRANSFERS ? TRANSFERS_MEDIUM_CODE : mediumCode
-
   // The two reads don't depend on each other, so they run together.
   const [isNrwFacility, pollutants] = await Promise.all([
     isRegulatedByNrw(db, nationalId),
     db
       .collection('pollutants')
-      .find(
-        { isActive: true, mediumCodes: listMediumCode },
-        { projection: { name: 1, categoryDescription: 1, isNrwOnly: 1 } }
-      )
+      .find(offeredFilter(section, mediumCode), {
+        projection: { name: 1, categoryDescription: 1, isNrwOnly: 1 }
+      })
       .toArray()
   ])
 
@@ -53,6 +49,44 @@ export async function findOfferedPollutants(
       categoryDescription
     }))
     .sort((a, b) => nameOrder.compare(a.name, b.name))
+}
+
+/**
+ * The pollutant with this ID as `{ code, name, categoryCode }` when the list
+ * above would offer it, and null when it wouldn't. The item calls use it, so
+ * the same rules decide the list and what can be saved.
+ */
+export async function findOfferedPollutantById(
+  db,
+  { nationalId, section, mediumCode, pollutantId }
+) {
+  const pollutant = await db
+    .collection('pollutants')
+    .findOne(
+      { _id: pollutantId, ...offeredFilter(section, mediumCode) },
+      { projection: { code: 1, name: 1, categoryCode: 1, isNrwOnly: 1 } }
+    )
+  if (!pollutant) {
+    return null
+  }
+  if (pollutant.isNrwOnly && !(await isRegulatedByNrw(db, nationalId))) {
+    return null
+  }
+  return {
+    code: pollutant.code,
+    name: pollutant.name,
+    categoryCode: pollutant.categoryCode
+  }
+}
+
+// The active pollutants for the section's medium: the release's type, or
+// water for transfers to wastewater.
+function offeredFilter(section, mediumCode) {
+  return {
+    isActive: true,
+    mediumCodes:
+      section === POLLUTANT_TRANSFERS ? TRANSFERS_MEDIUM_CODE : mediumCode
+  }
 }
 
 async function isRegulatedByNrw(db, nationalId) {
